@@ -1,0 +1,48 @@
+{
+  "repo_name": "WordPress",
+  "repo_dir": "WordPress",
+  "language": "PHP",
+  "install_method": "native",
+  "ports": ["18005", "443", "3306"],
+  "env_needed": false,
+  "env_vars": [],
+  "env_files": [],
+  "sys_deps_needed": true,
+  "sys_deps": [
+    {
+      "name": "php",
+      "brew_formula": "php",
+      "nix_package": "php83",
+      "purpose": "Runtime — PHP 7.4+ required, 8.3+ recommended. Extensions needed: mysqli/mysqlnd, curl, dom, exif, fileinfo, hash, imagick or gd, mbstring, openssl, pcre, xml, zip"
+    },
+    {
+      "name": "mysql",
+      "brew_formula": "mysql",
+      "nix_package": "mysql84",
+      "purpose": "Database — MySQL 5.5.5+ required, 8.0+ recommended; MariaDB 10.6+ also supported"
+    },
+    {
+      "name": "apache2 or nginx",
+      "brew_formula": "httpd",
+      "nix_package": "apacheHttpd",
+      "purpose": "Web server — Apache (with mod_rewrite for pretty permalinks) or Nginx required to serve PHP files"
+    }
+  ],
+  "sql_files": [],
+  "db_init_command": null,
+  "db_init_notes": "WordPress creates its own tables automatically during the browser-based installer at wp-admin/install.php. No manual migration command needed.",
+  "seed_command": null,
+  "seed_notes": null,
+  "makefile": false,
+  "dockerfile": false,
+  "compose_file": null,
+  "runtime_version_required": "php@>=7.4",
+  "install_command": "cp wp-config-sample.php wp-config.php",
+  "start_command": "php -S localhost:18005",
+  "stop_command": "kill $(lsof -t -i:18005)",
+  "health_check_url": "http://localhost:18005/wp-admin/install.php",
+  "admin_url": "http://localhost:18005/wp-admin/",
+  "user_url": "http://localhost:18005/",
+  "default_credentials": [],
+  "notes": "WordPress uses wp-config.php (PHP constants) rather than .env files for configuration. The install_command above only copies the sample config — you must then edit wp-config.php to set DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, and all 8 secret keys/salts (auto-generate via: curl https://api.wordpress.org/secret-key/1.1/salt/). The browser-based installer at wp-admin/install.php creates the database tables and prompts you to set the admin username and password on first visit. PHP's built-in server (start_command) is suitable for local dev only; production requires Apache with mod_rewrite or Nginx. No Docker support is included in this repo — community Docker Hub image 'wordpress' is available for containerised deployments."
+}
